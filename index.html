@@ -51,12 +51,6 @@
             height: 100%;
             object-fit: cover;
         }
-        .placeholder-text {
-            color: #94a3b8;
-            font-size: 14px;
-            text-align: center;
-            padding: 10px;
-        }
         h1.name-title {
             font-size: 48px;
             font-weight: 800;
@@ -69,6 +63,26 @@
             font-size: 20px;
             color: #93c5fd;
             font-weight: 500;
+            margin-bottom: 25px;
+        }
+        /* زر التواصل عبر تليجرام */
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #229ED9;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(34, 158, 217, 0.4);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .telegram-btn:hover {
+            background-color: #1b85b8;
+            transform: translateY(-2px);
         }
         .content {
             padding: 40px;
@@ -166,15 +180,19 @@
 <body>
 
     <div class="container">
-        <!-- رأس الصفحة (صورة واحدة واسم واحد مظبوط) -->
+        <!-- رأس الصفحة -->
         <header>
             <div class="profile-img-container">
-                <img src="WhatsApp Image 2026-08-22 at 6.33.36 PM.jpeg" alt="A7MED" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                <div class="placeholder-text" style="display:none;">ضع صورتك هنا</div>
+                <img src="WhatsApp Image 2026-08-22 at 6.33.36 PM.jpeg" alt="A7MED" onerror="this.style.display='none';">
             </div>
             
             <h1 class="name-title">A7MED</h1>
             <div class="subtitle">فني تكنولوجيا الحاسبات | متخصص الجدارات المهنية والعمل الحر</div>
+            
+            <!-- زر تليجرام للتواصل المباشر -->
+            <a href="https://t.me/Ahmed_Hamada17" target="_blank" class="telegram-btn">
+                <span>💬</span> تواصل معي عبر تليجرام
+            </a>
         </header>
 
         <!-- المحتوى التفصيلي -->
@@ -201,7 +219,7 @@
                 </div>
             </div>
 
-            <!-- تفصيل الـ 13 وحدة جدارة من الورقة -->
+            <!-- تفصيل الـ 13 وحدة جدارة -->
             <div class="section-title"><span>⚙️</span> وحدات الجدارات الفنية المعتمدة (13 وحدة)</div>
             <div class="units-container">
                 <div class="unit-item">
@@ -258,7 +276,7 @@
                 </div>
             </div>
 
-            <!-- خدمات العمل الحر الرقمية (العمل عن بُعد) -->
+            <!-- خدمات العمل الحر الرقمية -->
             <div class="section-title"><span>🚀</span> خدمات العمل الحر الرقمية (العمل عن بُعد)</div>
             <div class="services-section">
                 <ul class="services-list">
