@@ -4,18 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A7MED // الملف المهني والبرمجي</title>
-    <!-- استدعاء خطوط عربية وبرمجية عصرية -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-void: #030508;
-            --bg-terminal: #0a0e17;
-            --bg-card: #0f1623;
+            --bg-void: #050811;
+            --bg-terminal: #0b101d;
+            --bg-card: #121a2d;
             --neon-green: #00ff88;
             --neon-cyan: #00d2ff;
-            --text-main: #e2e8f0;
-            --text-muted: #8b9bb4;
-            --border-glow: rgba(0, 255, 136, 0.25);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(0, 255, 136, 0.3);
         }
 
         * {
@@ -34,44 +33,42 @@
             position: relative;
         }
 
-        /* خلفية الماتريكس البرمجية */
         #matrix-canvas {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
-            opacity: 0.14;
+            z-index: 0;
+            opacity: 0.08;
             pointer-events: none;
         }
 
-        /* الحاوية الرئيسية بشكل نافذة كود */
         .terminal-window {
+            position: relative;
+            z-index: 1;
             max-width: 960px;
             margin: 0 auto;
-            background-color: rgba(10, 14, 23, 0.92);
-            backdrop-filter: blur(12px);
+            background-color: var(--bg-terminal);
             border-radius: 14px;
             border: 1px solid var(--border-glow);
-            box-shadow: 0 0 40px rgba(0, 255, 136, 0.08), 0 20px 50px rgba(0, 0, 0, 0.85);
+            box-shadow: 0 0 35px rgba(0, 255, 136, 0.08), 0 20px 50px rgba(0, 0, 0, 0.85);
             overflow: hidden;
-            animation: terminalBoot 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: terminalBoot 0.6s ease-out;
         }
 
         @keyframes terminalBoot {
-            0% { opacity: 0; transform: scale(0.96) translateY(20px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
+            0% { opacity: 0; transform: translateY(15px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
-        /* شريط نافذة الكود العلوي */
         .terminal-bar {
-            background: #06090f;
+            background: #060911;
             padding: 12px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid #1a2333;
+            border-bottom: 1px solid #1e293b;
             direction: ltr;
         }
 
@@ -85,9 +82,9 @@
             height: 12px;
             border-radius: 50%;
         }
-        .dot.red { background: #ff5f56; box-shadow: 0 0 8px #ff5f56; }
-        .dot.yellow { background: #ffbd2e; box-shadow: 0 0 8px #ffbd2e; }
-        .dot.green { background: #27c93f; box-shadow: 0 0 8px #27c93f; }
+        .dot.red { background: #ff5f56; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #27c93f; }
 
         .terminal-title {
             font-family: 'Fira Code', monospace;
@@ -99,16 +96,13 @@
             color: var(--neon-green);
         }
 
-        /* رأس الصفحة */
         header {
-            background: radial-gradient(circle at top, #111d30 0%, #0a0e17 75%);
-            padding: 50px 20px 40px;
+            background: linear-gradient(180deg, #101b30 0%, var(--bg-terminal) 100%);
+            padding: 45px 20px 35px;
             text-align: center;
-            position: relative;
-            border-bottom: 1px solid #1a2333;
+            border-bottom: 1px solid #1e293b;
         }
 
-        /* إطار الصورة الشخصية مع أنيميشن */
         .profile-wrapper {
             position: relative;
             width: 165px;
@@ -131,7 +125,7 @@
             position: absolute;
             inset: -14px;
             border-radius: 50%;
-            border: 1px solid rgba(0, 210, 255, 0.3);
+            border: 1px solid rgba(0, 210, 255, 0.35);
             animation: spinRingReverse 18s linear infinite;
         }
 
@@ -148,8 +142,8 @@
             border-radius: 50%;
             overflow: hidden;
             border: 3px solid var(--neon-cyan);
-            background-color: #0f172a;
-            box-shadow: 0 0 25px rgba(0, 210, 255, 0.35);
+            background-color: #121a2d;
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.3);
             position: relative;
             z-index: 2;
         }
@@ -165,7 +159,6 @@
             transform: scale(1.08);
         }
 
-        /* الاسم بتأثير برمجي */
         h1.name-title {
             font-family: 'Fira Code', monospace;
             font-size: 46px;
@@ -173,7 +166,7 @@
             letter-spacing: 3px;
             color: #ffffff;
             margin-bottom: 8px;
-            text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.45);
             direction: ltr;
         }
 
@@ -186,7 +179,6 @@
             color: var(--neon-cyan);
         }
 
-        /* الوصف مع مؤشر الكتابة */
         .subtitle {
             font-size: 19px;
             color: var(--neon-cyan);
@@ -210,12 +202,11 @@
             50% { opacity: 0; }
         }
 
-        /* زر التواصل عبر تليجرام */
         .telegram-btn {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: rgba(0, 210, 255, 0.1);
+            background: rgba(0, 210, 255, 0.12);
             color: var(--neon-cyan);
             border: 1px solid var(--neon-cyan);
             padding: 12px 32px;
@@ -225,11 +216,375 @@
             font-size: 16px;
             box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
         }
 
         .telegram-btn:hover {
             background: var(--neon-cyan);
-            color: #030508;
-            box-shadow: 0 0 30px rgba(0, 21
+            color: #050811;
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.55);
+            transform: translateY(-3px);
+        }
+
+        .content {
+            padding: 40px 35px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #ffffff;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title .code-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            color: var(--neon-green);
+            background: rgba(0, 255, 136, 0.12);
+            padding: 3px 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(0, 255, 136, 0.35);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+            margin-bottom: 45px;
+        }
+
+        .info-card {
+            background-color: var(--bg-card);
+            padding: 22px;
+            border-radius: 10px;
+            border: 1px solid #243249;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.12);
+        }
+
+        .info-card h3 {
+            color: var(--neon-green);
+            margin-bottom: 8px;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-card h3::before {
+            content: ">>";
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            color: var(--neon-cyan);
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .units-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+            gap: 14px;
+            margin-bottom: 45px;
+        }
+
+        .unit-item {
+            background-color: var(--bg-card);
+            padding: 15px 18px;
+            border-radius: 8px;
+            border: 1px solid #243249;
+            border-right: 3px solid var(--neon-green);
+            font-size: 15px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .unit-item:hover {
+            background-color: #18233c;
+            border-color: var(--neon-green);
+            transform: translateX(-5px);
+            box-shadow: 5px 0 15px rgba(0, 255, 136, 0.15);
+        }
+
+        .unit-number {
+            font-family: 'Fira Code', monospace;
+            background-color: rgba(0, 255, 136, 0.12);
+            color: var(--neon-green);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            font-weight: bold;
+            padding: 2px 9px;
+            border-radius: 5px;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .services-section {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #243249;
+        }
+
+        .services-list {
+            list-style: none;
+        }
+
+        .services-list li {
+            position: relative;
+            padding-right: 28px;
+            margin-bottom: 18px;
+            color: var(--text-muted);
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .services-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .services-list li:hover {
+            color: #ffffff;
+        }
+
+        .services-list li strong {
+            color: var(--neon-cyan);
+        }
+
+        .services-list li::before {
+            content: "$";
+            font-family: 'Fira Code', monospace;
+            position: absolute;
+            right: 0;
+            top: 0;
+            color: var(--neon-green);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background-color: #060911;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid #1e293b;
+        }
+
+        footer span {
+            font-family: 'Fira Code', monospace;
+            color: var(--neon-green);
+        }
+
+        @media (max-width: 600px) {
+            h1.name-title { font-size: 32px; }
+            .content { padding: 25px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix-canvas"></canvas>
+
+    <div class="terminal-window">
+        <div class="terminal-bar">
+            <div class="window-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+            <div class="terminal-title">root@<span>A7MED</span>:~/portfolio --zsh</div>
+        </div>
+
+        <header>
+            <div class="profile-wrapper">
+                <div class="profile-ring-outer"></div>
+                <div class="profile-ring"></div>
+                <div class="profile-img-container">
+                    <img src="WhatsApp Image 2026-11-23 at 12.44.58 AM.jpeg" alt="A7MED" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23121a2d%22/><text x=%2250%22 y=%2255%22 font-family=%22monospace%22 font-size=%2224%22 fill=%22%2300ff88%22 text-anchor=%22middle%22>&lt;A7/&gt;</text></svg>';">
+                </div>
+            </div>
+            
+            <h1 class="name-title">A7MED</h1>
+            <div class="subtitle"><span id="typewriter"></span><span class="cursor"></span></div>
+            
+            <a href="https://t.me/Ahmed_Hamada17" target="_blank" class="telegram-btn">
+                <span>⚡</span> تواصل معي عبر تليجرام
+            </a>
+        </header>
+
+        <div class="content">
+            
+            <div class="section-title">
+                <span class="code-tag">01 // CERT</span>
+                <span>بيانات الاعتماد والشهادة الرسمية</span>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>البرنامج الدراسي</h3>
+                    <p>فني تكنولوجيا الحاسبات (الشعبة: الإلكترونية)</p>
+                </div>
+                <div class="info-card">
+                    <h3>جهة الإصدار</h3>
+                    <p>دبلوم المدارس الثانوية الفنية الصناعية نظام الثلاث سنوات (وفقاً لمنهجية الجدارات المهنية)</p>
+                </div>
+                <div class="info-card">
+                    <h3>المدرسة والمديرية</h3>
+                    <p>المدرسة: السلام الصناعية العسكرية بنين<br>الإدارة: وسط الإسكندرية</p>
+                </div>
+                <div class="info-card">
+                    <h3>طبيعة الاعتماد</h3>
+                    <p>اجتياز كافة وحدات الجدارات المهنية وملف الإنجاز وتقييم نهائي بحضور ممثلي سوق العمل.</p>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <span class="code-tag">02 // SKILLS</span>
+                <span>وحدات الجدارات الفنية المعتمدة (13 وحدة)</span>
+            </div>
+            <div class="units-container">
+                <div class="unit-item">
+                    <span>تطبيق معايير السلامة والصحة المهنية والمعايير البيئية في مكان العمل</span>
+                    <span class="unit-number">01</span>
+                </div>
+                <div class="unit-item">
+                    <span>تجميع وصيانة أجهزة الحاسب</span>
+                    <span class="unit-number">02</span>
+                </div>
+                <div class="unit-item">
+                    <span>تنفيذ شبكات الحاسب</span>
+                    <span class="unit-number">03</span>
+                </div>
+                <div class="unit-item">
+                    <span>صيانة شبكات الحاسب</span>
+                    <span class="unit-number">04</span>
+                </div>
+                <div class="unit-item">
+                    <span>إنشاء قواعد البيانات</span>
+                    <span class="unit-number">05</span>
+                </div>
+                <div class="unit-item">
+                    <span>تنفيذ دوائر رقمية ومنطقية</span>
+                    <span class="unit-number">06</span>
+                </div>
+                <div class="unit-item">
+                    <span>تقييم وتنفيذ مشروع</span>
+                    <span class="unit-number">07</span>
+                </div>
+                <div class="unit-item">
+                    <span>تصميم تطبيقات قواعد البيانات</span>
+                    <span class="unit-number">08</span>
+                </div>
+                <div class="unit-item">
+                    <span>إنشاء المواقع الإلكترونية باستخدام الاكواد</span>
+                    <span class="unit-number">09</span>
+                </div>
+                <div class="unit-item">
+                    <span>إنشاء المواقع الإلكترونية باستخدام البرامج الجاهزة</span>
+                    <span class="unit-number">10</span>
+                </div>
+                <div class="unit-item">
+                    <span>تصميم وتنفيذ تطبيقات الحاسب</span>
+                    <span class="unit-number">11</span>
+                </div>
+                <div class="unit-item">
+                    <span>تصميم وبرمجة تطبيقات الأجهزة المحمولة</span>
+                    <span class="unit-number">12</span>
+                </div>
+                <div class="unit-item">
+                    <span>اساسيات الذكاء الاصطناعي</span>
+                    <span class="unit-number">13</span>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <span class="code-tag">03 // SERVICES</span>
+                <span>خدمات العمل الحر الرقمية (العمل عن بُعد)</span>
+            </div>
+            <div class="services-section">
+                <ul class="services-list">
+                    <li><strong>تصميم الميديا والفيديوهات التسويقية:</strong> إنتاج وتحرير الفيديوهات الترويجية للمحلات والشركات (للسوشيال ميديا وتيك توك) وتصميم المطبوعات والإعلانات.</li>
+                    <li><strong>تطوير وإنشاء المواقع الإلكترونية:</strong> تصميم وبرمجة مواقع الويب باستخدام الأكواد أو المنصات للشركات والمشروعات الناشئة.</li>
+                    <li><strong>تصميم وإدارة قواعد البيانات:</strong> إنشاء وتصميم قواعد البيانات وتطبيقاتها الخاصة بتنظيم بيانات الأعمال والمشروعات.</li>
+                    <li><strong>تطبيقات الأجهزة المحمولة:</strong> تطوير وبرمجة تطبيقات الموبايل البسيطة والعملية لتلبية احتياجات النشاط التجاري.</li>
+                    <li><strong>تطبيقات الذكاء الاصطناعي والحلول البرمجية:</strong> توظيف أساسيات الذكاء الاصطناعي وخدمات البرمجة المخصصة وحلول البايثون لدعم الأعمال.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <footer>
+            System.Status: <span>ONLINE</span> | جميع الحقوق محفوظة © 2026 - <span>A7MED</span>
+        </footer>
+    </div>
+
+    <script>
+        const textToType = "فني تكنولوجيا الحاسبات | متخصص الجدارات المهنية والعمل الحر";
+        const typeWriterElement = document.getElementById("typewriter");
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < textToType.length) {
+                typeWriterElement.textContent += textToType.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 40);
+            }
+        }
+        window.addEventListener('load', typeWriter);
+
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+
+        const chars = '01010101ABCDEFGHIJKLMNOPQRSTUVWXYZ<>/{}[];=+-*';
+        const fontSize = 14;
+        let columns = Math.floor(canvas.width / fontSize);
+        let drops = Array(columns).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(5, 8, 17, 0.12)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff88';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 50);
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            columns = Math.floor(canvas.width / fontSize);
+            drops = Array(columns).fill(1);
+        });
+    </script>
+</body>
+</html>
