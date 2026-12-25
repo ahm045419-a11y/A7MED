@@ -145,76 +145,9 @@ button{font:inherit}
 .orbit-one{width:370px;height:370px;animation:rotate 30s linear infinite}
 .orbit-two{width:440px;height:440px;border-style:dashed;animation:rotate 45s linear infinite reverse}
 
-/* Certificates */
-.certificate-stack{
-  width:min(560px,100%);margin:38px auto 0;display:flex;
-  flex-direction:column;gap:24px;position:relative;z-index:2
-}
-.certificate-card{
-  padding:17px;border-radius:17px;
-  background:linear-gradient(145deg,rgba(20,34,56,.97),rgba(10,17,30,.99));
-  border:1px solid rgba(54,217,245,.23);
-  box-shadow:0 18px 50px rgba(0,0,0,.28);transition:.35s
-}
-.certificate-card:hover{transform:translateY(-6px);border-color:rgba(54,217,245,.65);box-shadow:0 20px 55px rgba(54,217,245,.12)}
-.certificate-heading{display:flex;align-items:center;gap:12px;margin-bottom:14px;text-align:right}
-.certificate-icon{
-  width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;
-  border-radius:12px;background:rgba(54,217,245,.1);color:var(--cyan);font-size:21px
-}
-.certificate-heading h3{font-size:15px;line-height:1.5}
-.certificate-heading p{color:var(--muted);font-size:11px}
-.certificate-image-button{
-  display:block;width:100%;padding:0;border:0;background:transparent;
-  cursor:zoom-in;border-radius:10px;overflow:hidden;position:relative
-}
-.certificate-image{
-  display:block;width:100%;height:auto;border-radius:10px;
-  border:1px solid rgba(255,255,255,.12);background:#fff;
-  object-fit:contain;transition:transform .45s
-}
-.certificate-image-button:hover .certificate-image{transform:scale(1.025)}
-.zoom-hint{
-  position:absolute;bottom:12px;left:12px;
-  background:rgba(5,12,23,.88);color:var(--cyan);
-  border:1px solid rgba(54,217,245,.3);border-radius:7px;
-  padding:6px 11px;font-size:11px;opacity:0;transform:translateY(7px);transition:.3s
-}
-.certificate-image-button:hover .zoom-hint{opacity:1;transform:translateY(0)}
-.certificate-footer{
-  display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:8px;margin-top:12px;font-size:11px;color:var(--muted)
-}
-.certificate-footer span:last-child{color:var(--green)}
-.certificates-intro{
-  text-align:center;color:var(--muted);font-size:13px;margin-top:15px
-}
-
-/* Image lightbox */
-.lightbox{
-  position:fixed;inset:0;z-index:3000;
-  background:rgba(2,5,12,.94);backdrop-filter:blur(12px);
-  display:flex;align-items:center;justify-content:center;
-  padding:35px;opacity:0;visibility:hidden;transition:.3s
-}
-.lightbox.open{opacity:1;visibility:visible}
-.lightbox img{
-  max-width:min(1100px,94vw);max-height:86vh;
-  object-fit:contain;border-radius:10px;
-  box-shadow:0 20px 80px rgba(0,0,0,.6);
-  transform:scale(.92);transition:.3s
-}
-.lightbox.open img{transform:scale(1)}
-.lightbox-close{
-  position:absolute;top:22px;left:25px;width:45px;height:45px;
-  border-radius:50%;border:1px solid rgba(255,255,255,.25);
-  background:rgba(255,255,255,.08);color:white;font-size:27px;cursor:pointer
-}
-.lightbox-caption{position:absolute;bottom:18px;color:#c5d4e9;font-size:12px;text-align:center}
-
 /* Stats */
 .stats{padding:25px 0 65px}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .stat-card{
   padding:24px 15px;text-align:center;
   background:linear-gradient(145deg,rgba(17,29,49,.9),rgba(11,19,34,.9));
@@ -223,6 +156,17 @@ button{font:inherit}
 .stat-card:hover{transform:translateY(-6px);border-color:rgba(54,217,245,.35)}
 .stat-number{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:800;color:var(--cyan);direction:ltr}
 .stat-card p{font-size:12px;color:var(--muted);margin-top:5px}
+
+
+/* Featured project */
+.project-intro{max-width:900px;margin:0 auto 24px}
+.project-gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.project-shot{margin:0;padding:12px;background:linear-gradient(145deg,rgba(18,30,51,.92),rgba(10,17,30,.96));border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.3s}
+.project-shot:hover{transform:translateY(-5px);border-color:rgba(54,217,245,.45)}
+.project-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#080b16}
+.project-shot figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 5px 3px}
+.project-shot figcaption strong{font-size:13px}
+.project-shot figcaption span{font-size:11px;color:var(--muted)}
 
 /* Cards */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:stretch}
@@ -421,12 +365,10 @@ footer p{color:var(--muted);font-size:11px}
   .orbit-two{width:325px;height:325px}
   .section{padding:75px 0}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .project-gallery{grid-template-columns:1fr}
   .about-grid,.credential-grid,.competencies{grid-template-columns:1fr}
   .skills-grid,.services-grid,.principles-grid{grid-template-columns:1fr}
-  .certificate-stack{margin-top:25px}
   .contact-box{padding:40px 18px}
-  .lightbox{padding:15px}
-  .lightbox img{max-width:96vw;max-height:82vh}
   .footer-inner{justify-content:center;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){
@@ -447,7 +389,7 @@ footer p{color:var(--muted);font-size:11px}
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">الرئيسية</a></li>
       <li><a href="#about">نبذة عني</a></li>
-      <li><a href="#certificates">الشهادات</a></li>
+      <li><a href="#projects">مشاريعي</a></li>
       <li><a href="#credentials">التعليم</a></li>
       <li><a href="#skills">المهارات</a></li>
       <li><a href="#competencies">الجدارات</a></li>
@@ -476,7 +418,7 @@ footer p{color:var(--muted);font-size:11px}
       </p>
 
       <div class="hero-buttons">
-        <a href="#certificates" class="btn btn-primary">استكشف إنجازاتي <span>↙</span></a>
+        <a href="#projects" class="btn btn-primary">استكشف مشاريعي <span>↙</span></a>
         <a href="#contact" class="btn btn-outline">تواصل معي <span>↗</span></a>
       </div>
 
@@ -501,70 +443,49 @@ footer p{color:var(--muted);font-size:11px}
         <strong>A7MED HASSAN</strong>
         <span>COMPUTER TECHNOLOGY</span>
       </div>
-
-      <!-- الشهادات ظاهرة أسفل الصورة الشخصية -->
-      <div class="certificate-stack" id="certificates">
-
-        <article class="certificate-card">
-          <div class="certificate-heading">
-            <div class="certificate-icon">▤</div>
-            <div>
-              <h3>شهادة اجتياز اختبار أساسيات العمل على مستقل</h3>
-              <p>منصة خبرة | Khbra</p>
-            </div>
-          </div>
-
-          <button class="certificate-image-button" data-full="Mustaqil%20Certificate.png" data-caption="شهادة اجتياز اختبار أساسيات العمل على مستقل">
-            <img class="certificate-image" src="Mustaqil%20Certificate.png" alt="شهادة اجتياز اختبار أساسيات العمل على مستقل" loading="eager">
-            <span class="zoom-hint">⌕ اضغط لعرض الشهادة بحجم أكبر</span>
-          </button>
-
-          <div class="certificate-footer">
-            <span>اختبار المهارات الأساسية للعمل الحر</span>
-            <span>النتيجة: 95%</span>
-          </div>
-        </article>
-
-        <article class="certificate-card">
-          <div class="certificate-heading">
-            <div class="certificate-icon">★</div>
-            <div>
-              <h3>ضمن أفضل 5% في مصر</h3>
-              <p>إنجاز في اختبار أساسيات العمل على مستقل</p>
-            </div>
-          </div>
-
-          <button class="certificate-image-button" data-full="Mostaqil%20Certificate%20for%20the%20Top%205%25.png" data-caption="ترتيب أفضل 5 بالمئة في مصر">
-            <img class="certificate-image" src="Mostaqil%20Certificate%20for%20the%20Top%205%25.png" alt="شهادة ترتيب أفضل 5 بالمئة في مصر" loading="eager">
-            <span class="zoom-hint">⌕ اضغط لعرض الصورة بحجم أكبر</span>
-          </button>
-
-          <div class="certificate-footer">
-            <span>ترتيب متميز بين المشاركين</span>
-            <span>Top 5% · Egypt</span>
-          </div>
-        </article>
-
-      </div>
-      <p class="certificates-intro">إنجازاتي خطوة في طريق التعلم والتطوير المستمر.</p>
     </div>
   </div>
 </header>
-
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة المكبرة">
-  <button class="lightbox-close" id="lightboxClose" aria-label="إغلاق">×</button>
-  <img id="lightboxImage" src="" alt="صورة مكبرة">
-  <div class="lightbox-caption" id="lightboxCaption"></div>
-</div>
 
 <!-- STATS -->
 <section class="stats">
   <div class="container stats-grid">
     <div class="stat-card reveal"><div class="stat-number">13</div><p>وحدة جدارة مهنية</p></div>
-    <div class="stat-card reveal"><div class="stat-number">95%</div><p>نتيجة اختبار أساسيات العمل على مستقل</p></div>
-    <div class="stat-card reveal"><div class="stat-number">TOP 5%</div><p>ترتيب الاختبار في مصر</p></div>
-    <div class="stat-card reveal"><div class="stat-number">01</div><p>رحلة مستمرة من التعلم والتطوير</p></div>
+    <div class="stat-card reveal"><div class="stat-number">01</div><p>مشروع برمجي رئيسي معروض</p></div>
+    <div class="stat-card reveal"><div class="stat-number">∞</div><p>تعلم وتطوير مستمران</p></div>
+  </div>
+</section>
+
+
+<!-- FEATURED PROJECT -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">01 / FEATURED PROJECT</div>
+      <h2 class="section-title">مشروع <span>PulseGym Pro</span></h2>
+      <p class="section-description">نظام سطح مكتب لإدارة الجيم، يجمع الوظائف الأساسية في واجهة منظمة وسهلة الاستخدام.</p>
+    </div>
+    <div class="project-intro glass-card reveal">
+      <div class="card-mini-title">DESKTOP SOFTWARE • PYTHON</div>
+      <h3>إدارة الجيم من مكان واحد</h3>
+      <p>يقدم PulseGym Pro لوحة تحكم لمتابعة الأعضاء والاشتراكات والحضور والمدفوعات والمدربين والتقارير، مع قاعدة بيانات محلية وواجهة عربية بهوية بصرية مخصصة.</p>
+      <div class="about-points">
+        <div class="about-point"><span class="check">✓</span><span>إدارة الأعضاء والاشتراكات.</span></div>
+        <div class="about-point"><span class="check">✓</span><span>تسجيل الحضور والمدفوعات.</span></div>
+        <div class="about-point"><span class="check">✓</span><span>متابعة المدربين والتقارير.</span></div>
+        <div class="about-point"><span class="check">✓</span><span>واجهة عربية وقاعدة بيانات SQLite.</span></div>
+      </div>
+    </div>
+    <div class="project-gallery">
+      <figure class="project-shot reveal">
+        <img src="pulsegym-pro-dashboard.webp" alt="لقطة حقيقية من لوحة تحكم PulseGym Pro" loading="lazy">
+        <figcaption><strong>واجهة البرنامج الفعلية</strong><span>لقطة شاشة من التطبيق</span></figcaption>
+      </figure>
+      <figure class="project-shot reveal">
+        <img src="pulsegym-pro-dashboard-purple.png" alt="تصميم بصري بديل لهوية PulseGym Pro باللون البنفسجي" loading="lazy">
+        <figcaption><strong>تصور بصري للهوية</strong><span>تصميم تسويقي مستوحى من واجهة البرنامج</span></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -572,7 +493,7 @@ footer p{color:var(--muted);font-size:11px}
 <section class="section" id="about">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-tag">01 / ABOUT ME</div>
+      <div class="section-tag">02 / ABOUT ME</div>
       <h2 class="section-title">من <span>أنا؟</span></h2>
       <p class="section-description">شغف بالتكنولوجيا، وتعلم مستمر، وطموح لبناء مستقبل في المجال الرقمي.</p>
     </div>
@@ -618,7 +539,7 @@ footer p{color:var(--muted);font-size:11px}
 <section class="section" id="credentials">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-tag">02 / EDUCATION</div>
+      <div class="section-tag">03 / EDUCATION</div>
       <h2 class="section-title">المؤهل <span>والبيانات المهنية</span></h2>
       <p class="section-description">الخلفية التعليمية والتخصص الفني الذي بدأت منه رحلتي في التكنولوجيا.</p>
     </div>
@@ -638,7 +559,7 @@ footer p{color:var(--muted);font-size:11px}
 <section class="section" id="skills">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-tag">03 / TECH STACK</div>
+      <div class="section-tag">04 / TECH STACK</div>
       <h2 class="section-title">المهارات <span>التقنية</span></h2>
       <p class="section-description">مجموعة من التقنيات والأدوات التي تعلمتها وأعمل على تطوير مستواي فيها.</p>
     </div>
@@ -661,7 +582,7 @@ footer p{color:var(--muted);font-size:11px}
 <section class="section" id="competencies">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-tag">04 / PROFESSIONAL SKILLS</div>
+      <div class="section-tag">05 / PROFESSIONAL SKILLS</div>
       <h2 class="section-title">وحدات <span>الجدارات المهنية</span></h2>
       <p class="section-description">الوحدات المهنية التي شملها المسار الدراسي في تكنولوجيا الحاسبات.</p>
     </div>
@@ -688,7 +609,7 @@ footer p{color:var(--muted);font-size:11px}
 <section class="section" id="services">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-tag">05 / WHAT I DO</div>
+      <div class="section-tag">06 / WHAT I DO</div>
       <h2 class="section-title">مجالات <span>العمل والخدمات</span></h2>
       <p class="section-description">مجالات تقنية أمتلك فيها معرفة ومهارات أولية، وأسعى إلى تطويرها من خلال التطبيق العملي.</p>
     </div>
@@ -708,7 +629,7 @@ footer p{color:var(--muted);font-size:11px}
 <section class="section" id="journey">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-tag">06 / MY JOURNEY</div>
+      <div class="section-tag">07 / MY JOURNEY</div>
       <h2 class="section-title">رحلتي في <span>عالم التكنولوجيا</span></h2>
       <p class="section-description">خطوات تعليمية ومهارية صنعت الأساس الذي أعمل على تطويره اليوم.</p>
     </div>
@@ -744,9 +665,8 @@ footer p{color:var(--muted);font-size:11px}
       <div class="timeline-item reveal">
         <span class="timeline-dot"></span>
         <div class="timeline-card">
-          <small>FREELANCING</small>
-          <h3>الاستعداد للعمل الحر</h3>
-          <p>تطوير المهارات المهنية والتعرف على طبيعة العمل المستقل واجتياز اختبار أساسيات العمل على مستقل بنتيجة 95%.</p>
+          <small>PRACTICAL DEVELOPMENT</small>
+          <h3>تطوير المهارات العملية</h3>
         </div>
       </div>
     </div>
@@ -757,7 +677,7 @@ footer p{color:var(--muted);font-size:11px}
 <section class="section" id="workflow">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-tag">07 / WORK PROCESS</div>
+      <div class="section-tag">08 / WORK PROCESS</div>
       <h2 class="section-title">كيف أتعامل مع <span>المشروعات؟</span></h2>
       <p class="section-description">خطوات منظمة تساعد على فهم المطلوب والوصول إلى نتيجة واضحة.</p>
     </div>
@@ -775,7 +695,7 @@ footer p{color:var(--muted);font-size:11px}
 <section class="section" id="principles">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-tag">08 / MY APPROACH</div>
+      <div class="section-tag">09 / MY APPROACH</div>
       <h2 class="section-title">مبادئ أؤمن <span>بها</span></h2>
       <p class="section-description">الطريقة التي أرى بها التعلم والعمل وتطوير المهارات.</p>
     </div>
@@ -792,7 +712,7 @@ footer p{color:var(--muted);font-size:11px}
 <section class="section" id="contact">
   <div class="container">
     <div class="contact-box reveal">
-      <div class="section-tag">09 / GET IN TOUCH</div>
+      <div class="section-tag">10 / GET IN TOUCH</div>
       <h2>لديك فكرة أو <span>مشروع؟</span></h2>
       <p>
         يسعدني التواصل ومناقشة الأفكار والمشروعات التقنية وفرص التعاون
@@ -847,42 +767,6 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal").forEach(element => {
   observer.observe(element);
 });
-
-// Certificate lightbox
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightboxImage");
-const lightboxCaption = document.getElementById("lightboxCaption");
-const lightboxClose = document.getElementById("lightboxClose");
-
-document.querySelectorAll(".certificate-image-button").forEach(button => {
-  button.addEventListener("click", () => {
-    lightboxImage.src = button.dataset.full;
-    lightboxCaption.textContent = button.dataset.caption || "";
-    lightbox.classList.add("open");
-    document.body.style.overflow = "hidden";
-  });
-});
-
-function closeLightbox() {
-  lightbox.classList.remove("open");
-  document.body.style.overflow = "";
-  setTimeout(() => {
-    lightboxImage.src = "";
-  }, 250);
-}
-
-lightboxClose.addEventListener("click", closeLightbox);
-
-lightbox.addEventListener("click", event => {
-  if (event.target === lightbox) closeLightbox();
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && lightbox.classList.contains("open")) {
-    closeLightbox();
-  }
-});
-
 // Scroll progress and back to top
 const progress = document.getElementById("scrollProgress");
 const backTop = document.getElementById("backTop");
