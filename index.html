@@ -157,17 +157,6 @@ button{font:inherit}
 .stat-number{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:800;color:var(--cyan);direction:ltr}
 .stat-card p{font-size:12px;color:var(--muted);margin-top:5px}
 
-
-/* Featured project */
-.project-intro{max-width:900px;margin:0 auto 24px}
-.project-gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
-.project-shot{margin:0;padding:12px;background:linear-gradient(145deg,rgba(18,30,51,.92),rgba(10,17,30,.96));border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.3s}
-.project-shot:hover{transform:translateY(-5px);border-color:rgba(54,217,245,.45)}
-.project-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#080b16}
-.project-shot figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 5px 3px}
-.project-shot figcaption strong{font-size:13px}
-.project-shot figcaption span{font-size:11px;color:var(--muted)}
-
 /* Cards */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:stretch}
 .glass-card{
@@ -365,7 +354,6 @@ footer p{color:var(--muted);font-size:11px}
   .orbit-two{width:325px;height:325px}
   .section{padding:75px 0}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .project-gallery{grid-template-columns:1fr}
   .about-grid,.credential-grid,.competencies{grid-template-columns:1fr}
   .skills-grid,.services-grid,.principles-grid{grid-template-columns:1fr}
   .contact-box{padding:40px 18px}
@@ -389,7 +377,6 @@ footer p{color:var(--muted);font-size:11px}
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">الرئيسية</a></li>
       <li><a href="#about">نبذة عني</a></li>
-      <li><a href="#projects">مشاريعي</a></li>
       <li><a href="#credentials">التعليم</a></li>
       <li><a href="#skills">المهارات</a></li>
       <li><a href="#competencies">الجدارات</a></li>
@@ -418,7 +405,7 @@ footer p{color:var(--muted);font-size:11px}
       </p>
 
       <div class="hero-buttons">
-        <a href="#projects" class="btn btn-primary">استكشف مشاريعي <span>↙</span></a>
+        <a href="#skills" class="btn btn-primary">استكشف مهاراتي <span>↙</span></a>
         <a href="#contact" class="btn btn-outline">تواصل معي <span>↗</span></a>
       </div>
 
@@ -451,41 +438,8 @@ footer p{color:var(--muted);font-size:11px}
 <section class="stats">
   <div class="container stats-grid">
     <div class="stat-card reveal"><div class="stat-number">13</div><p>وحدة جدارة مهنية</p></div>
-    <div class="stat-card reveal"><div class="stat-number">01</div><p>مشروع برمجي رئيسي معروض</p></div>
+    <div class="stat-card reveal"><div class="stat-number">09</div><p>مهارات وتقنيات تقنية</p></div>
     <div class="stat-card reveal"><div class="stat-number">∞</div><p>تعلم وتطوير مستمران</p></div>
-  </div>
-</section>
-
-
-<!-- FEATURED PROJECT -->
-<section class="section" id="projects">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="section-tag">01 / FEATURED PROJECT</div>
-      <h2 class="section-title">مشروع <span>PulseGym Pro</span></h2>
-      <p class="section-description">نظام سطح مكتب لإدارة الجيم، يجمع الوظائف الأساسية في واجهة منظمة وسهلة الاستخدام.</p>
-    </div>
-    <div class="project-intro glass-card reveal">
-      <div class="card-mini-title">DESKTOP SOFTWARE • PYTHON</div>
-      <h3>إدارة الجيم من مكان واحد</h3>
-      <p>يقدم PulseGym Pro لوحة تحكم لمتابعة الأعضاء والاشتراكات والحضور والمدفوعات والمدربين والتقارير، مع قاعدة بيانات محلية وواجهة عربية بهوية بصرية مخصصة.</p>
-      <div class="about-points">
-        <div class="about-point"><span class="check">✓</span><span>إدارة الأعضاء والاشتراكات.</span></div>
-        <div class="about-point"><span class="check">✓</span><span>تسجيل الحضور والمدفوعات.</span></div>
-        <div class="about-point"><span class="check">✓</span><span>متابعة المدربين والتقارير.</span></div>
-        <div class="about-point"><span class="check">✓</span><span>واجهة عربية وقاعدة بيانات SQLite.</span></div>
-      </div>
-    </div>
-    <div class="project-gallery">
-      <figure class="project-shot reveal">
-        <img src="pulsegym-pro-dashboard.webp" alt="لقطة حقيقية من لوحة تحكم PulseGym Pro" loading="lazy">
-        <figcaption><strong>واجهة البرنامج الفعلية</strong><span>لقطة شاشة من التطبيق</span></figcaption>
-      </figure>
-      <figure class="project-shot reveal">
-        <img src="pulsegym-pro-dashboard-purple.png" alt="تصميم بصري بديل لهوية PulseGym Pro باللون البنفسجي" loading="lazy">
-        <figcaption><strong>تصور بصري للهوية</strong><span>تصميم تسويقي مستوحى من واجهة البرنامج</span></figcaption>
-      </figure>
-    </div>
   </div>
 </section>
 
@@ -767,6 +721,7 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal").forEach(element => {
   observer.observe(element);
 });
+
 // Scroll progress and back to top
 const progress = document.getElementById("scrollProgress");
 const backTop = document.getElementById("backTop");
